@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  desktop-container:
+    build: .
+    image: my-vnc-desktop
+    container_name: my-desktop
+    ports:
+      - "2222:22"      # Map port 2222 của máy host vào port 22 (SSH) của container
+      - "5901:5901"    # Map port 5901 của máy host vào port 5901 (VNC) của container
+    stdin_open: true   # Giữ cho container chạy
+    tty: true          # Giữ cho container chạy

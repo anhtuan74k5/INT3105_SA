@@ -1,0 +1,24 @@
+BASH:
+1.git clone https://github.com/anhtuan74k5/INT3105_SA.git
+2.cd INT3105_SA/Week1/
+3.docker-compose up --build -d
+4.ssh user@localhost -p 2222
+//pass user: 1234
+5.vncserver
+6.vncserver -kill :1
+7.sudo apt-get update > /dev/null 2>&1
+sudo apt-get install -y xfce4 xfce4-goodies tigervnc-standalone-server nano dbus-x11 > /dev/null 2>&1
+8.echo -e '#!/bin/sh\nunset SESSION_MANAGER\nunset DBUS_SESSION_BUS_ADDRESS\nexec startxfce4' > ~/.vnc/xstartup
+9.chmod +x ~/.vnc/xstartup
+10.vncserver -localhost no -geometry 1280x720
+
+
+AFTER RESTART:
+1.cd INT3105_SA/Week1/
+2.docker-compose start
+3.ssh user@localhost -p 2222
+# // pass user: 1234
+4.vncserver -kill :* ; rm -f /tmp/.X11-unix/X* /tmp/.X1-lock ; vncserver -localhost no -geometry 1280x720
+
+
+=> Mở VNCVIEWER và kết nối tới địa chỉ: localhost:5901 (Nhập password đã tạo ở bước 5)
